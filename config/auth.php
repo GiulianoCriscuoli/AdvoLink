@@ -119,4 +119,16 @@ return [
 
     'password_timeout' => env('AUTH_PASSWORD_TIMEOUT', 10800),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Auth Cookie Secure
+    |--------------------------------------------------------------------------
+    |
+    | Flag "secure" do cookie auth_token (só trafega via HTTPS). Se a env
+    | AUTH_COOKIE_SECURE não for definida, vira true quando APP_ENV=production.
+    |
+    */
+
+    'cookie_secure' => (bool) env('AUTH_COOKIE_SECURE', env('APP_ENV') === 'production'),
+
 ];

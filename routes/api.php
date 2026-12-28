@@ -14,4 +14,8 @@ Route::middleware(['auth:sanctum'])->group(function () {
     Route::get('/me', [UserController::class, 'me']);
     Route::patch('/username', [UserController::class, 'updateUsername']);
     Route::post('/logout', [AuthController::class, 'logout']);
+
+    Route::prefix('dashboard')->group(function () {
+        // pages e links
+    });
 });

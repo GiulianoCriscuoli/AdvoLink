@@ -30,7 +30,7 @@ class AuthController extends Controller
             60 * 24 * 7,
             '/',
             null,
-            false,
+            config('auth.cookie_secure'),
             true,
             false,
             'Lax'
@@ -53,7 +53,7 @@ class AuthController extends Controller
             60 * 24 * 7,
             '/',
             null,
-            false,
+            config('auth.cookie_secure'),
             true,
             false,
             'Lax'
@@ -78,7 +78,13 @@ class AuthController extends Controller
     {
         $response = $this->authService->handleSocialiteCallback();
 
-        return redirect(config('app.frontend_url').'/auth/callback')
-            ->cookie('auth_token', $response['token'], 60 * 24 * 7, '/', null, false, true, false, 'Lax');
+        return redirect(config('app.frontend_url').'/auth/callback')->cookie('auth_token',
+            $response['token'],
+            60 * 24 * 7, '/',
+            null,
+            config('auth.cookie_secure'),
+            true,
+            false,
+            'Lax');
     }
 }
