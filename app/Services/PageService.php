@@ -49,7 +49,7 @@ class PageService
     /**
      * Só o dono mexe na página. Evita que alguém troque o id na URL e acesse a página de outro (IDOR).
      */
-    private function ensureOwner(User $user, Page $page): void
+    public function ensureOwner(User $user, Page $page): void
     {
         if (! $page->user()->is($user)) {
             abort(403);
