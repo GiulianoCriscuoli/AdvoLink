@@ -51,6 +51,7 @@ return Application::configure(basePath: dirname(__DIR__))
                 $status = $e->getStatusCode();
 
                 $message = match ($status) {
+                    403 => 'Acesso negado',
                     404 => 'Recurso não encontrado',
                     405 => 'Método não permitido',
                     429 => 'Muitas tentativas. Tente novamente mais tarde.',
