@@ -51,7 +51,7 @@ class PageService
      */
     private function ensureOwner(User $user, Page $page): void
     {
-        if ((int) $page->user_id !== $user->id) {
+        if (! $page->user()->is($user)) {
             abort(403);
         }
     }
