@@ -5,7 +5,6 @@ namespace App\Services;
 use App\Models\User;
 use App\Repositories\UserRepository;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Validation\ValidationException;
 use Laravel\Socialite\Facades\Socialite;
 use Throwable;
 
@@ -17,12 +16,6 @@ class AuthService
 
     public function register(array $data): User
     {
-        if ($this->findByEmail($data['email'])) {
-            throw ValidationException::withMessages([
-                'email' => 'O email já está em uso.',
-            ]);
-        }
-
         $data['password'] = Hash::make($data['password']);
 
         return $this->userRepository->create($data);
@@ -30,18 +23,17 @@ class AuthService
 
     public function login(array $data): User
     {
-        $user = $this->userRepository->findByEmail($data['email']);
+        $user = $this->userRepository->findByEmailWithTrashed($data['email']);
 
         if (! $user || ! Hash::check($data['password'], $user->password)) {
             abort(401, 'Credenciais inválidas ou login não encontrado! Tente novamente.');
         }
 
-        return $user;
-    }
+        if ($user->trashed()) {
+            $user->restore();
+        }
 
-    protected function findByEmail(string $email): ?User
-    {
-        return $this->userRepository->findByEmail($email);
+        return $user;
     }
 
     public function generateToken(User $user): string
@@ -73,6 +65,8 @@ class AuthService
             'google_id' => $googleUser->getId(),
             'avatar' => $googleUser->getAvatar(),
         ];
+
+        $this->userRepository->findTrashedByEmail($data['email'])?->restore();
 
         $user = $this->userRepository->updateOrCreate(['email' => $data['email']], $data);
         $token = $user->createToken('auth_token')->plainTextToken;

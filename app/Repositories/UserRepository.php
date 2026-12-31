@@ -11,8 +11,13 @@ class UserRepository extends RepositoryBase
         parent::__construct($model);
     }
 
-    public function findByEmail(string $email): ?User
+    public function findByEmailWithTrashed(string $email): ?User
     {
-        return $this->model->where('email', $email)->first();
+        return $this->model->withTrashed()->where('email', $email)->first();
+    }
+
+    public function findTrashedByEmail(string $email): ?User
+    {
+        return $this->model->onlyTrashed()->where('email', $email)->first();
     }
 }

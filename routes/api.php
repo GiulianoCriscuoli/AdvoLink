@@ -14,6 +14,7 @@ Route::get('/auth/google/callback', [AuthController::class, 'handleSocialiteCall
 
 Route::middleware(['auth:sanctum'])->group(function () {
     Route::get('/me', [UserController::class, 'me']);
+    Route::delete('/me', [UserController::class, 'destroy'])->middleware('throttle:5,1');
     Route::patch('/username', [UserController::class, 'updateUsername']);
     Route::post('/logout', [AuthController::class, 'logout']);
 
